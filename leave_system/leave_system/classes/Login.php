@@ -18,9 +18,12 @@ class Login extends DBConnection {
 	public function login(){
 		extract($_POST);
 
-		$username = $this->conn->real_escape_string($username);
-		$password_hash = md5($password);
+		$username = isset($username) ? $this->conn->real_escape_string($username) : '';
+		$password_hash = isset($password) ? md5($password) : '';
 		$qry = $this->conn->query("SELECT * from users where username = '{$username}' and password = '{$password_hash}' ");
+		if(!$qry){
+			return json_encode(array('status'=>'failed','msg'=>$this->conn->error ?: 'Database connection failed.'));
+		}
 		if($qry->num_rows > 0){
 			foreach($qry->fetch_array() as $k => $v){
 				if(!is_numeric($k) && $k != 'password'){

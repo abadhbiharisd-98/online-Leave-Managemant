@@ -46,6 +46,10 @@ $(document).ready(function(){
 						_frm.prepend(_msg)
 						_frm.find('input').addClass('is-invalid')
 						$('[name="username"]').focus()
+					}else if(resp.status == 'failed'){
+						var _frm = $('#login-frm')
+						var _msg = "<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> "+(resp.msg || 'Database connection error')+"</div>"
+						_frm.prepend(_msg)
 					}
 						end_loader()
 				}
