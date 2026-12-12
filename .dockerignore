@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+!.env.example
+README.md
+render.yaml
+Dockerfile
+.dockerignore
+.gitignore
