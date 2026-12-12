@@ -296,8 +296,10 @@ class D1Connection
             if (!empty($decoded['errors'][0]['message'])) {
                 $errMsg = $decoded['errors'][0]['message'];
             }
-            $this->error = $errMsg;
-            $this->errno = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
+            $errCode = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
+            $diag = " [acct={$this->accountId}, db={$this->databaseId}, tok_len=" . strlen($this->apiToken) . ", http={$httpCode}, code={$errCode}]";
+            $this->error = $errMsg . $diag;
+            $this->errno = $errCode;
             error_log('D1Connection Error: ' . $this->error);
             return false;
         }
