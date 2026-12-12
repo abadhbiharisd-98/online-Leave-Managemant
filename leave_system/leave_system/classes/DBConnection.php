@@ -297,7 +297,8 @@ class D1Connection
                 $errMsg = $decoded['errors'][0]['message'];
             }
             $errCode = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
-            $diag = " [acct={$this->accountId}, db={$this->databaseId}, tok_len=" . strlen($this->apiToken) . ", http={$httpCode}, code={$errCode}]";
+            $tokSha = substr(hash('sha256', $this->apiToken), 0, 6);
+            $diag = " [acct={$this->accountId}, db={$this->databaseId}, tok_len=" . strlen($this->apiToken) . ", tok_sha={$tokSha}, http={$httpCode}, code={$errCode}]";
             $this->error = $errMsg . $diag;
             $this->errno = $errCode;
             error_log('D1Connection Error: ' . $this->error);
