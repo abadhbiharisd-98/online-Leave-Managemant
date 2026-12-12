@@ -96,7 +96,7 @@ $desg_arr = array_column($designation_qry->fetch_all(MYSQLI_ASSOC),'name','id');
 							</div>
 						</div>
 						<div class="form-group d-flex justify-content-center">
-							<img src="<?php echo validate_image(isset($meta['avatar']) ? $meta['avatar'] :'') ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
+							<img src="<?php echo validate_image(!empty($meta['avatar']) ? $meta['avatar'] : $_settings->info('user_avatar')) ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
 						</div>
 					</div>
 				</div>

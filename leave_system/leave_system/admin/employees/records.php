@@ -44,7 +44,7 @@ if(isMobileDevice()):
             <tr class='boder-0'>
                 <td width="20%">
                     <div class="w-100 d-flex align-items-center justify-content-center">
-                        <img src="<?php echo validate_image($avatar) ?>" alt="Employee Avatar" class="img-thumbnail" id="cimg">
+                        <img src="<?php echo validate_image(!empty($avatar) ? $avatar : $_settings->info('user_avatar')) ?>" alt="Employee Avatar" class="img-thumbnail" id="cimg">
                     </div>
                 </td>
                 <td width="80%" class='boder-0 align-bottom'>

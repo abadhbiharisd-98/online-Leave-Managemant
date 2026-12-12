@@ -50,7 +50,7 @@
 					?>
 						<tr>
 							<td class="text-center"><?php echo $i++; ?></td>
-							<td class="text-center"><img src="<?php echo validate_image($row['avatar']) ?>" class="img-avatar img-thumbnail p-0 border-2" alt="user_avatar"></td>
+							<td class="text-center"><img src="<?php echo validate_image(!empty($row['avatar']) ? $row['avatar'] : $_settings->info('user_avatar')) ?>" class="img-avatar img-thumbnail p-0 border-2" alt="user_avatar"></td>
 							<td><?php echo ucwords($row['name']) ?></td>
 							<td ><p class="m-0 truncate-1"><?php echo $row['username'] ?></p></td>
 							<td><?php echo ($row['type'] == 1) ? 'Administrator' : 'Staff' ?></td>

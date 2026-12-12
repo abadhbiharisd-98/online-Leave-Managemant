@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 INSERT OR IGNORE INTO `users` (`id`, `firstname`, `middlename`, `lastname`, `username`, `password`, `avatar`, `last_login`, `type`, `date_added`, `date_updated`) VALUES
 (1, 'Adminstrator', NULL, 'Admin', 'admin', '0192023a7bbd73250516f069df18b500', 'uploads/1624240500_avatar.png', NULL, 1, '2021-01-20 14:02:37', '2021-08-21 12:48:19'),
-(11, 'John', 'D', 'Smith', 'jsmith', '04e4ff14103f267c4b443362cefe9570', 'uploads/11_user.png', NULL, 3, '2021-08-21 12:08:07', '2021-08-21 12:22:45');
+(11, 'John', 'D', 'Smith', 'jsmith', '04e4ff14103f267c4b443362cefe9570', 'uploads/12_user.jpg', NULL, 3, '2021-08-21 12:08:07', '2021-08-21 12:22:45');
 
 -- Table: employee_meta
 CREATE TABLE IF NOT EXISTS `employee_meta` (
@@ -145,7 +145,7 @@ INSERT OR IGNORE INTO `system_info` (`id`, `meta_field`, `meta_value`) VALUES
 (1, 'name', 'Online Leave Management System - PHP'),
 (6, 'short_name', 'OLMS - PHP'),
 (11, 'logo', 'uploads/1629510720_company_logo.png'),
-(13, 'user_avatar', 'uploads/user_avatar.jpg'),
+(13, 'user_avatar', 'uploads/1629682500_avatar.jpg'),
 (14, 'cover', 'uploads/1629510720_company.jpg');
 
 -- Table: uploads (referenced in Master.php)

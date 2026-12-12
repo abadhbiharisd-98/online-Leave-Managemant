@@ -258,6 +258,7 @@ class D1Connection
         if (empty($this->apiToken) || empty($this->accountId) || empty($this->databaseId)) {
             $this->error = 'Cloudflare D1 credentials (CF_API_TOKEN / CF_ACCOUNT_ID / CF_D1_DATABASE_ID) are not configured.';
             $this->errno = 1;
+            error_log('D1Connection Error: ' . $this->error);
             return false;
         }
 
@@ -285,6 +286,7 @@ class D1Connection
         if ($response === false) {
             $this->error = 'Cloudflare D1 request failed: ' . $curlErr;
             $this->errno = 2;
+            error_log('D1Connection Error: ' . $this->error);
             return false;
         }
 
@@ -296,6 +298,7 @@ class D1Connection
             }
             $this->error = $errMsg;
             $this->errno = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
+            error_log('D1Connection Error: ' . $this->error);
             return false;
         }
 

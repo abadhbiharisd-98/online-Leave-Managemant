@@ -3,6 +3,7 @@
 $envPaths = array(
     __DIR__ . '/.env',
     dirname(__DIR__, 2) . '/.env',
+    '/etc/secrets/.env',
 );
 foreach ($envPaths as $envFile) {
     if (is_file($envFile) && is_readable($envFile)) {

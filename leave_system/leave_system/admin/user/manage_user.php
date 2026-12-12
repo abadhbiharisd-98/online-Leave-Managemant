@@ -52,7 +52,7 @@ if(isset($_GET['id']) && $_GET['id'] > 0){
 		            </div>
 				</div>
 				<div class="form-group col-6 d-flex justify-content-center">
-					<img src="<?php echo validate_image(isset($meta['avatar']) ? $meta['avatar'] :'') ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
+					<img src="<?php echo validate_image(!empty($meta['avatar']) ? $meta['avatar'] : $_settings->info('user_avatar')) ?>" alt="" id="cimg" class="img-fluid img-thumbnail">
 				</div>
 			</form>
 		</div>

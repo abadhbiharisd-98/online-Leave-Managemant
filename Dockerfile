@@ -1,13 +1,20 @@
 FROM php:8.2-apache
 
-# Enable Apache modules required by .htaccess
+# Enable Apache modules required by .htaccess and reverse-proxy Location rewriting
 RUN a2enmod rewrite headers
 
-# Allow .htaccess overrides in /var/www/html
-RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+# Allow .htaccess overrides in /var/www/html and fix reverse-proxy redirects (strip internal :10000 port)
+RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
+    && { \
+        echo '<IfModule mod_headers.c>'; \
+        echo '    Header edit Location "^https?://([^:/]+):[0-9]+(/.*)$" "https://$1$2" "expr=%{HTTP:X-Forwarded-Proto} == '\''https'\''"'; \
+        echo '</IfModule>'; \
+    } > /etc/apache2/conf-available/reverse-proxy.conf \
+    && a2enconf reverse-proxy
 
 # Configure recommended PHP runtime settings
 RUN { \
+        echo 'variables_order = "EGPCS"'; \
         echo 'date.timezone = Asia/Manila'; \
         echo 'upload_max_filesize = 16M'; \
         echo 'post_max_size = 20M'; \

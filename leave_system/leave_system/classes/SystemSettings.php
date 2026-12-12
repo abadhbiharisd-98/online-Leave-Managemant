@@ -127,9 +127,18 @@ class SystemSettings extends DBConnection{
 			return true;
 	}
 	function info($field=''){
+		$defaults = array(
+			'name' => 'Online Leave Management System - PHP',
+			'short_name' => 'OLMS - PHP',
+			'logo' => 'uploads/1629510720_company_logo.png',
+			'user_avatar' => 'uploads/1629682500_avatar.jpg',
+			'cover' => 'uploads/1629510720_company.jpg',
+		);
 		if(!empty($field)){
-			if(isset($_SESSION['system_info'][$field]))
+			if(isset($_SESSION['system_info'][$field]) && $_SESSION['system_info'][$field] !== '')
 				return $_SESSION['system_info'][$field];
+			elseif(isset($defaults[$field]))
+				return $defaults[$field];
 			else
 				return false;
 		}else{
