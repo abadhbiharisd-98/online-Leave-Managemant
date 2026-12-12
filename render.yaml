@@ -10,5 +10,7 @@ services:
         value: "32cbc60d58af68dc6887fa102e910269"
       - key: CF_D1_DATABASE_ID
         value: "9735b27e-0315-4780-9bae-39063f9d4539"
+      - key: CF_D1_PROXY_URL
+        value: "https://abad-d1-proxy.abad-leave.workers.dev"
       - key: CF_API_TOKEN
         sync: false
