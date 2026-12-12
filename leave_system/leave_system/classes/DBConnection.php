@@ -119,12 +119,14 @@ class D1Connection
     /** @var int */
     public $affected_rows = 0;
 
-    public function __construct($accountId, $databaseId, $apiToken)
+    public function __construct($accountId, $databaseId, $apiToken, $proxyUrl = '')
     {
         $this->accountId = $accountId;
         $this->databaseId = $databaseId;
         $this->apiToken = $apiToken;
-        $this->endpoint = "https://api.cloudflare.com/client/v4/accounts/{$this->accountId}/d1/database/{$this->databaseId}/query";
+        $this->endpoint = !empty($proxyUrl)
+            ? rtrim($proxyUrl, '/')
+            : "https://api.cloudflare.com/client/v4/accounts/{$this->accountId}/d1/database/{$this->databaseId}/query";
     }
 
     /**
@@ -255,7 +257,7 @@ class D1Connection
         $this->error = '';
         $this->errno = 0;
 
-        if (empty($this->apiToken) || empty($this->accountId) || empty($this->databaseId)) {
+        if (empty($this->apiToken) || (strpos($this->endpoint, 'api.cloudflare.com') !== false && (empty($this->accountId) || empty($this->databaseId)))) {
             $this->error = 'Cloudflare D1 credentials (CF_API_TOKEN / CF_ACCOUNT_ID / CF_D1_DATABASE_ID) are not configured.';
             $this->errno = 1;
             error_log('D1Connection Error: ' . $this->error);
@@ -299,11 +301,8 @@ class D1Connection
             if (!empty($decoded['errors'][0]['message'])) {
                 $errMsg = $decoded['errors'][0]['message'];
             }
-            $errCode = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
-            $tokSha = substr(hash('sha256', $this->apiToken), 0, 6);
-            $diag = " [acct={$this->accountId}, db={$this->databaseId}, tok_len=" . strlen($this->apiToken) . ", tok_sha={$tokSha}, http={$httpCode}, code={$errCode}]";
-            $this->error = $errMsg . $diag;
-            $this->errno = $errCode;
+            $this->error = $errMsg;
+            $this->errno = !empty($decoded['errors'][0]['code']) ? (int)$decoded['errors'][0]['code'] : $httpCode;
             error_log('D1Connection Error: ' . $this->error);
             return false;
         }
@@ -340,7 +339,8 @@ class DBConnection
     public function __construct()
     {
         if (!isset($this->conn)) {
-            $this->conn = new D1Connection(CF_ACCOUNT_ID, CF_D1_DATABASE_ID, CF_API_TOKEN);
+            $proxyUrl = defined('CF_D1_PROXY_URL') ? CF_D1_PROXY_URL : '';
+            $this->conn = new D1Connection(CF_ACCOUNT_ID, CF_D1_DATABASE_ID, CF_API_TOKEN, $proxyUrl);
             if (!$this->conn) {
                 echo 'Cannot connect to database server';
                 exit;

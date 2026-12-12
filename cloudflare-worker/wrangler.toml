@@ -1,0 +1,8 @@
+name = "abad-d1-proxy"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abad"
+database_id = "9735b27e-0315-4780-9bae-39063f9d4539"

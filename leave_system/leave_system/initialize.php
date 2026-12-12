@@ -81,6 +81,7 @@ $cleanEnv = function ($key, $default = '') {
 if (!defined('CF_ACCOUNT_ID')) define('CF_ACCOUNT_ID', $cleanEnv('CF_ACCOUNT_ID', '32cbc60d58af68dc6887fa102e910269'));
 if (!defined('CF_D1_DATABASE_ID')) define('CF_D1_DATABASE_ID', $cleanEnv('CF_D1_DATABASE_ID', '9735b27e-0315-4780-9bae-39063f9d4539'));
 if (!defined('CF_API_TOKEN')) define('CF_API_TOKEN', $cleanEnv('CF_API_TOKEN', ''));
+if (!defined('CF_D1_PROXY_URL')) define('CF_D1_PROXY_URL', $cleanEnv('CF_D1_PROXY_URL', ''));
 
 // Legacy constants retained for compatibility
 if (!defined('DB_SERVER')) define('DB_SERVER', getenv('DB_SERVER') ?: 'cloudflare-d1');
