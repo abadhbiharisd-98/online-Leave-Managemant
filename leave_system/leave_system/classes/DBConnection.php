@@ -269,9 +269,12 @@ class D1Connection
         curl_setopt_array($ch, array(
             CURLOPT_POST => true,
             CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_HTTPHEADER => array(
                 'Authorization: Bearer ' . $this->apiToken,
                 'Content-Type: application/json',
+                'User-Agent: OnlineLeaveManagement/1.0',
+                'Expect:',
             ),
             CURLOPT_POSTFIELDS => $payload,
             CURLOPT_TIMEOUT => 30,
