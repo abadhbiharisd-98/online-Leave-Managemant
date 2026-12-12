@@ -66,13 +66,21 @@ if (!defined('base_app')) define('base_app', str_replace('\\', '/', __DIR__) . '
 if (!defined('dev_data')) define('dev_data', $dev_data);
 
 // Cloudflare D1 Configuration
-$cf_account = getenv('CF_ACCOUNT_ID') ?: ($_ENV['CF_ACCOUNT_ID'] ?? ($_SERVER['CF_ACCOUNT_ID'] ?? '32cbc60d58af68dc6887fa102e910269'));
-$cf_db = getenv('CF_D1_DATABASE_ID') ?: ($_ENV['CF_D1_DATABASE_ID'] ?? ($_SERVER['CF_D1_DATABASE_ID'] ?? '9735b27e-0315-4780-9bae-39063f9d4539'));
-$cf_token = getenv('CF_API_TOKEN') ?: ($_ENV['CF_API_TOKEN'] ?? ($_SERVER['CF_API_TOKEN'] ?? ''));
+$cleanEnv = function ($key, $default = '') {
+    $val = getenv($key);
+    if ($val === false || $val === '') {
+        $val = $_ENV[$key] ?? ($_SERVER[$key] ?? $default);
+    }
+    $val = trim((string)$val, " \t\n\r\0\x0B\"'");
+    if (stripos($val, $key . '=') === 0) {
+        $val = trim(substr($val, strlen($key) + 1), " \t\n\r\0\x0B\"'");
+    }
+    return $val;
+};
 
-if (!defined('CF_ACCOUNT_ID')) define('CF_ACCOUNT_ID', trim((string)$cf_account));
-if (!defined('CF_D1_DATABASE_ID')) define('CF_D1_DATABASE_ID', trim((string)$cf_db));
-if (!defined('CF_API_TOKEN')) define('CF_API_TOKEN', trim((string)$cf_token));
+if (!defined('CF_ACCOUNT_ID')) define('CF_ACCOUNT_ID', $cleanEnv('CF_ACCOUNT_ID', '32cbc60d58af68dc6887fa102e910269'));
+if (!defined('CF_D1_DATABASE_ID')) define('CF_D1_DATABASE_ID', $cleanEnv('CF_D1_DATABASE_ID', '9735b27e-0315-4780-9bae-39063f9d4539'));
+if (!defined('CF_API_TOKEN')) define('CF_API_TOKEN', $cleanEnv('CF_API_TOKEN', ''));
 
 // Legacy constants retained for compatibility
 if (!defined('DB_SERVER')) define('DB_SERVER', getenv('DB_SERVER') ?: 'cloudflare-d1');
